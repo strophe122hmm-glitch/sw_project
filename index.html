@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고민 요정의 정원</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Gamja+Flower&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animated Stars -->
+    <div id="bg-stars"></div>
+    <div id="bg-glow"></div>
+
+    <div class="app-container">
+        
+        <!-- Screen 1: Welcome & Initial Worry Input -->
+        <section id="screen-welcome" class="screen active">
+            <div class="welcome-card card">
+                <div class="welcome-header">
+                    <i class="fa-solid fa-seedling leaf-icon animate-bounce"></i>
+                    <h1 class="main-title">고민 요정의 정원</h1>
+                    <p class="subtitle">어두운 밤, 신비로운 정원에 오신 것을 환영합니다.<br>당신의 무거운 고민을 이곳에 털어놓아 보세요.</p>
+                </div>
+                
+                <button id="btn-enter" class="btn btn-primary btn-glow">정원 입장하기</button>
+            </div>
+
+            <!-- Worry Input Modal Overlay -->
+            <div id="modal-worry-input" class="modal-overlay hidden">
+                <div class="modal-card card">
+                    <h2>당신의 고민은 무엇인가요?</h2>
+                    <p class="modal-desc">작성하신 고민은 익명으로 안전하게 나무에 걸리게 됩니다.</p>
+                    
+                    <div class="textarea-wrapper">
+                        <textarea id="input-worry" maxlength="200" placeholder="여기에 당신의 마음속 깊은 고민을 털어놓아 보세요... (최대 200자)&#10;작성 후 '보내기'를 누르거나 엔터를 치시면 요정에게 전달됩니다."></textarea>
+                        <div class="char-counter"><span id="char-count">0</span> / 200</div>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button id="btn-submit-worry" class="btn btn-submit">
+                            <i class="fa-solid fa-paper-plane"></i> 요정에게 보내기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Fairy Comfort (Fairy Appears with Random Comfort) -->
+        <section id="screen-fairy-comfort-1" class="screen hidden">
+            <div class="fairy-container">
+                <div class="fairy-image-wrapper">
+                    <img id="fairy-img-1" src="assets/worry_fairy.png" alt="고민 요정" class="fairy-img">
+                    <div class="fairy-light-effect"></div>
+                </div>
+                
+                <div class="bubble-container">
+                    <div class="speech-bubble">
+                        <div class="quote-section">
+                            <i class="fa-solid fa-quote-left quote-icon-left"></i>
+                            <p id="comfort-text-1" class="comfort-text">...</p>
+                            <i class="fa-solid fa-quote-right quote-icon-right"></i>
+                        </div>
+                        <div id="fairy-advice-container-1" class="fairy-advice-section">
+                            <hr class="bubble-divider">
+                            <p class="fairy-label"><i class="fa-solid fa-wand-magic-sparkles"></i> 요정의 따뜻한 조언</p>
+                            <p id="fairy-advice-1" class="fairy-advice-text">...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-go-to-garden" class="btn btn-primary btn-glow">정원으로 들어가기</button>
+            </div>
+        </section>
+
+        <!-- Screen 3: Garden & Worry Tree -->
+        <section id="screen-garden" class="screen hidden">
+            <div class="garden-header">
+                <div class="garden-title">고민나무 정원</div>
+                <p class="garden-desc">빛나는 나무장식들을 클릭하여 다른 이들의 고민을 들여다보고 따뜻한 공감을 나누어 보세요.</p>
+            </div>
+            
+            <div class="tree-container">
+                <img id="tree-bg" src="assets/worry_tree.png" alt="고민나무" class="tree-img">
+                
+                <!-- 6 Ornament spots placed absolutely over the tree -->
+                <div id="ornament-1" class="ornament-slot" data-index="0">
+                    <div class="ornament-inner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="ornament-glow"></span>
+                    </div>
+                </div>
+                <div id="ornament-2" class="ornament-slot" data-index="1">
+                    <div class="ornament-inner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="ornament-glow"></span>
+                    </div>
+                </div>
+                <div id="ornament-3" class="ornament-slot" data-index="2">
+                    <div class="ornament-inner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="ornament-glow"></span>
+                    </div>
+                </div>
+                <div id="ornament-4" class="ornament-slot" data-index="3">
+                    <div class="ornament-inner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="ornament-glow"></span>
+                    </div>
+                </div>
+                <div id="ornament-5" class="ornament-slot" data-index="4">
+                    <div class="ornament-inner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="ornament-glow"></span>
+                    </div>
+                </div>
+                <div id="ornament-6" class="ornament-slot" data-index="5">
+                    <div class="ornament-inner">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="ornament-glow"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="garden-footer">
+                <button id="btn-exit-garden" class="btn btn-danger">
+                    <i class="fa-solid fa-door-open"></i> 정원 나가기
+                </button>
+            </div>
+
+            <!-- Worry Detail Modal (Click ornament to view) -->
+            <div id="modal-worry-detail" class="modal-overlay hidden">
+                <div class="modal-card detail-card card">
+                    <button class="btn-close-modal" id="btn-close-detail" title="구경 끝내기">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="detail-header">
+                        <i class="fa-regular fa-envelope-open detail-icon"></i>
+                        <h3>나무에 달린 고민</h3>
+                    </div>
+                    <div class="detail-content">
+                        <p id="detail-worry-text">...</p>
+                    </div>
+                    <div class="detail-footer">
+                        <button id="btn-like-worry" class="btn btn-like">
+                            <i class="fa-solid fa-heart"></i> 공감하기 (<span id="detail-like-count">0</span>)
+                        </button>
+                        <p class="detail-close-hint">우측 상단 'X'를 눌러 구경을 끝내실 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leave Comfort Message Modal (When exit clicked) -->
+            <div id="modal-comfort-input" class="modal-overlay hidden">
+                <div class="modal-card card">
+                    <button class="btn-close-modal" id="btn-close-comfort-input" title="건너뛰기">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <h2>따뜻한 한마디 남기기</h2>
+                    <p class="modal-desc">정원을 떠나기 전, 다른 헤매는 이들에게 위로가 될 따뜻한 말 한마디를 적어주세요.</p>
+                    
+                    <div class="textarea-wrapper">
+                        <textarea id="input-comfort" maxlength="150" placeholder="당신의 따뜻한 위로가 누군가에게는 큰 힘이 됩니다... (최대 150자)"></textarea>
+                        <div class="char-counter"><span id="char-count-comfort">0</span> / 150</div>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button id="btn-skip-comfort" class="btn btn-secondary">그냥 가기</button>
+                        <button id="btn-submit-comfort" class="btn btn-submit">
+                            <i class="fa-solid fa-heart-pulse"></i> 위로 남기기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Fairy Farewell (Fairy Appears Again, Interactive Comfort) -->
+        <section id="screen-fairy-comfort-2" class="screen hidden">
+            <div class="fairy-container">
+                <div class="fairy-image-wrapper">
+                    <img id="fairy-img-2" src="assets/worry_fairy.png" alt="고민 요정" class="fairy-img">
+                    <div class="fairy-light-effect"></div>
+                </div>
+                
+                <div class="bubble-container">
+                    <div class="speech-bubble clickable-bubble" id="farewell-bubble" title="클릭하면 다른 위로를 건넵니다">
+                        <i class="fa-solid fa-quote-left quote-icon-left"></i>
+                        <p id="comfort-text-2" class="comfort-text">...</p>
+                        <i class="fa-solid fa-quote-right quote-icon-right"></i>
+                        <div class="bubble-tip"><i class="fa-solid fa-rotate"></i> 말풍선을 누르면 다른 위로가 보여요</div>
+                    </div>
+                </div>
+
+                <div class="fairy-farewell-buttons">
+                    <button id="btn-another-comfort" class="btn btn-secondary btn-small-glow">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> 다른 위로 듣기
+                    </button>
+                    <button id="btn-end-program" class="btn btn-primary btn-glow">정원 문 닫기</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 5: Ending/Termination Screen (Reality Transition) -->
+        <section id="screen-ending" class="screen hidden">
+            <div class="ending-card card">
+                <i class="fa-solid fa-moon ending-icon"></i>
+                <h1 class="ending-title">고민을 정원에 두고 가며...</h1>
+                <div class="ending-message">
+                    <p>당신의 걱정과 불안은 신비로운 고민나무가 품어줄 것입니다.</p>
+                    <p>이제 가벼워진 마음과 발걸음으로 당신의 내일을 맞이하세요.</p>
+                    <p class="final-wish">당신의 하루하루가 늘 따뜻함으로 가득하기를 바랍니다.</p>
+                </div>
+                
+                <button id="btn-restart" class="btn btn-primary btn-glow">
+                    <i class="fa-solid fa-rotate-left"></i> 정원 다시 방문하기
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Floating hearts container for empathy animation -->
+    <div id="hearts-container"></div>
+
+    <!-- JavaScript logic -->
+    <script src="script.js"></script>
+</body>
+</html>
